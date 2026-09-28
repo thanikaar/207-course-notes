@@ -25,7 +25,12 @@ public class FirstLetters {
      * @return the first character of each word, concatenated
      */
     public static String firstLetters(String words) {
-        // TODO: complete
-        return "";
+        String abb = "";
+        String[] word = words.split(" ");
+        for(int i = 0;i<word.length;i++) {
+            char letter = word[i].charAt(0);
+            abb = abb + letter;
+        }
+        return abb;
     }
 }
