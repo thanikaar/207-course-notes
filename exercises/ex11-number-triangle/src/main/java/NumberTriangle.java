@@ -109,7 +109,16 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    NumberTriangle current = this; // this object always exists in a non-static method
+    for(int i = 0; i<path.length(); i++){
+      if(path.charAt(i) == 'l'){
+        current = current.left;
+      } else if (path.charAt(i) == 'r') {
+        current = current.right;
+      }
+    }
+
+    return current.getRoot();
   }
 
   /**
@@ -170,24 +179,43 @@ public class NumberTriangle {
     // TODO: define any variables that you want to use to keep track of things
     //       between iterations of the loop below (for example, the row of
     //       NumberTriangle objects that you built on the previous iteration).
-
     // We need to return the top of the NumberTriangle, so here is a variable for it.
-    NumberTriangle top = null;
+    NumberTriangle top = null; // not an object. just a variable who has the potential to be a NumberTriangle
+    int row = 0;
+    NumberTriangle[] prev_row = null;
+    NumberTriangle[] curr_row = null;
 
     String line = br.readLine();
     while (line != null) {
-
-      // Remove this line when you are done; it is here so that the starter code
-      // prints the contents of the file when you run it.
-      System.out.println(line);
-
+       if (row == 0){
+         int num = Integer.parseInt(line);
+         top = new NumberTriangle(num);
+         curr_row = new NumberTriangle[] { top };
+       }
       // TODO: process the line. Splitting it on spaces gives you the numbers in
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
-
+      else {
+      prev_row = curr_row;
+      String[] parts = line.split(" ");
+      curr_row = new NumberTriangle[parts.length];
+      for (int i = 0; i< parts.length; i++) {
+        int num = Integer.parseInt(parts[i]);
+        curr_row[i] = new NumberTriangle(num);
+        if (i == 0) {
+          prev_row[i].setLeft(curr_row[i]);
+        } else if (i == parts.length - 1) {
+          prev_row[i - 1].setRight(curr_row[i]);
+        } else {
+          prev_row[i].setLeft(curr_row[i]);
+          prev_row[i - 1].setRight(curr_row[i]);
+        }
+      }
+      }
       // read the next line
       line = br.readLine();
+      row += 1;
     }
     br.close();
     return top;
@@ -200,7 +228,7 @@ public class NumberTriangle {
    * @throws IOException if the file cannot be read
    */
   public static void main(String[] args) throws IOException {
-    NumberTriangle mt = NumberTriangle.loadTriangle("input_tree.txt");
+    NumberTriangle mt = NumberTriangle.loadTriangle("exercises/ex11-number-triangle/input_tree.txt");
     System.out.println("Root of the triangle: " + mt.getRoot());
   }
 }

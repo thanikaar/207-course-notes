@@ -27,19 +27,89 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+interface Borrowable {
+  + getLoanPeriodDays() : int
+  + isOnLoan() : boolean
+  + borrow(member : Member) : void
+  + returnItem() : void
+  + placeHold(member : Member) : Hold
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+abstract class BorrowableItem {
+  - onLoan : boolean
+  - borrower : Member
+  - holds : List<Hold>
+  + {abstract} getLoanPeriodDays() : int
+  + isOnLoan() : boolean
+  + borrow(member : Member) : void
+  + returnItem() : void
+  + placeHold(member : Member) : Hold
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+class Book {
+  + getLoanPeriodDays() : int
+}
+class DVD {
+  + getLoanPeriodDays() : int
+}
 
-' TODO: add the arrows between all of your types.
+' Reference-only items are Items that do NOT realize Borrowable.
+class ReferenceItem
+
+' Member and Librarian are both people who log in to the library system.
+abstract class LibraryUser {
+  - name : String
+  - password : String
+  + getName() : String
+  + logIn(password : String) : boolean
+}
+
+class Member {
+  - memberNumber : String
+  - lateFee : double
+  - holds : List<Hold>
+  + getMemberNumber() : String
+  + getLateFee() : double
+  + setLateFee(fee : double) : void
+  + placeHold(item : Borrowable) : Hold
+}
+
+class Librarian {
+  - employeeId : String
+  + addItem(catalogue : Catalogue, item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Catalogue {
+  - items : List<Item>
+  + addItem(item : Item) : void
+  + findByCatalogueNumber(number : String) : Item
+}
+
+class Hold {
+  - member : Member
+  - item : Borrowable
+  - datePlaced : LocalDate
+  + getMember() : Member
+  + getItem() : Borrowable
+}
+
+Item <|-- BorrowableItem
+Item <|-- ReferenceItem
+Borrowable <|.. BorrowableItem
+BorrowableItem <|-- Book
+BorrowableItem <|-- DVD
+
+LibraryUser <|-- Member
+LibraryUser <|-- Librarian
+
+Catalogue o-- "*" Item
+Hold -->  Member
+Hold -->  Borrowable
+BorrowableItem --> "*" Hold
+BorrowableItem -->  Member
+Librarian ..> Catalogue
+Librarian ..> Member
 
 @enduml

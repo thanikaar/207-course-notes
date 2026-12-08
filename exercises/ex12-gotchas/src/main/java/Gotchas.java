@@ -9,7 +9,8 @@
  */
 public class Gotchas {
 
-  private String name = "";
+  private String name = ""; // this is an instance variable. each object will have this variable
+                            // a static var has the keyword static and the var is shared by all instances of a class
 
   /**
    * Returns this object's name.
@@ -29,7 +30,7 @@ public class Gotchas {
    */
   public void setName(String name) {
     // TODO: assign the parameter to the FIELD (hint: use `this`).
-    name = name;
+    this.name = name;
   }
 
   /**
@@ -43,7 +44,10 @@ public class Gotchas {
   public static int[][] deepCopy(int[][] grid) {
     // TODO: build a new outer array and copy EACH inner array too, so that
     //       nothing is shared with `grid`.
-    return grid.clone();
+    int[] x = grid[0].clone();
+    int[] y = grid[1].clone();
+    int[][] new_grid = new int[][] {x,y}; // here new is what CREATES an object
+    return new_grid;
   }
 
   /**
@@ -58,6 +62,8 @@ public class Gotchas {
    */
   public static boolean sameValue(Integer a, Integer b) {
     // TODO: compare the VALUES, not the references.
-    return a == b;
+    int int_a = a;
+    int int_b = b;
+    return int_a == int_b;
   }
 }

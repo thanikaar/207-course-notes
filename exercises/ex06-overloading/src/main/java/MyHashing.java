@@ -9,7 +9,7 @@
  * Relevant reading: 2.4. Constructors, 2.5. Overloading methods, 2.7. Static
  * methods.
  */
-public class MyHashing {
+public class MyHashing { // here we're defining the class
 
   /** The seed carried by this object; updated by the instance hash methods. */
   private int seed;
@@ -18,9 +18,13 @@ public class MyHashing {
   public static final int MODULO = 42;
 
   /** Creates a MyHashing whose seed starts at 0. */
-  public MyHashing() {
+  public MyHashing() { // this is the constructor. the name must match the class name.
+                       // its job is to initialize objects
     // TODO: this constructor takes no arguments; leave the seed at its default.
+    this.seed =  0;
   }
+  // this is what it looks like when we create a new object:
+  // MyHashing h = new MyHashing();  // calls the constructor; h.seed is now 0
 
   /**
    * Creates a MyHashing with the given starting seed.
@@ -29,6 +33,9 @@ public class MyHashing {
    */
   public MyHashing(int seed) {
     // TODO: store the parameter in this object's seed field.
+    this.seed = seed; // 'this' references the specific instance whose code is running right now.
+    // "this" seed is needed cause here writing seed = seed doesn't make sense.
+    // "this" is only required when something else with the same name is hiding the field.
   }
 
   /**
@@ -39,7 +46,9 @@ public class MyHashing {
    */
   public int hash(int value) {
     // TODO
-    return 0;
+    int previous = seed;   // remember the old seed
+    seed = value;          // update the field (no "int" in front!)
+    return previous;       // return the old one
   }
 
   /**
@@ -52,7 +61,7 @@ public class MyHashing {
    */
   public int hash(char value) {
     // TODO
-    return 0;
+    return (hash((int) value)+value) % MODULO;
   }
 
   /**
@@ -63,8 +72,16 @@ public class MyHashing {
    * @param value the string to hash
    * @return the sum of the characters' numeric codes
    */
+  // An object bundles data (fields) with behavior (methods that work on that data).
+  // An instance method needs an object because it works with that object's data (seed).
+  // A static method has no object behind it, so it can't touch seed at all.
   public static int hash(String value) {
     // TODO: String.toCharArray() may help.
-    return 0;
+    int sum = 0;
+    char[] char_array = value.toCharArray();
+      for (char c : char_array) {
+          sum += c;
+      }
+    return sum;
   }
 }

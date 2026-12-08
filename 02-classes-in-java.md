@@ -145,7 +145,10 @@ public int my_method(int something, int something_else){
 }
 
 public int my_method(int something){
-    return my_method(something, 1);
+    return my_method(something, 1); // here we are setting the default value
+                                    // of something else to 1.
+                                    // we have 2 my_methods with different params.
+                                    // this is called overloading.
 }
 ```
 
